@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề ôn tập Lịch sử 11 nâng cao tổng hợp</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --correct-bg: #dcfce7;
+    --correct-border: #16a34a;
+    --correct-text: #14532d;
+    --wrong-bg: #ffedd5;
+    --wrong-border: #f97316;
+    --wrong-text: #9a3412;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 16px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 24px 20px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.18);
+  }
+
+  header h1 {
+    font-size: 1.55rem;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.95rem;
+    opacity: 0.92;
+  }
+
+  /* Màn hình nhập tên */
+  #login-screen {
+    background: var(--card);
+    padding: 28px 24px;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    text-align: center;
+    max-width: 520px;
+    margin: 30px auto;
+  }
+
+  #login-screen h2 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+    color: var(--primary);
+  }
+
+  #login-screen p {
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+
+  .input-group {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .input-group input:focus {
+    border-color: var(--primary);
+  }
+
+  .btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+
+  .btn:hover {
+    background-color: var(--primary-hover);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-secondary {
+    background-color: #475569;
+  }
+  .btn-secondary:hover {
+    background-color: #334155;
+  }
+
+  .error-msg {
+    color: #dc2626;
+    font-size: 0.88rem;
+    margin-top: -6px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  /* Thanh thông tin học sinh & điểm số */
+  #quiz-screen {
+    display: none;
+  }
+
+  .sticky-bar {
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .student-info {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--primary);
+  }
+
+  .score-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.88rem;
+  }
+
+  .badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+  .badge.green { background: var(--correct-bg); color: var(--correct-text); }
+  .badge.orange { background: var(--wrong-bg); color: var(--wrong-text); }
+
+  .section-title {
+    background: #e0e7ff;
+    color: #1e3a8a;
+    padding: 12px 16px;
+    border-left: 5px solid var(--primary);
+    border-radius: 8px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    margin: 26px 0 14px 0;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    transition: border-color 0.2s;
+  }
+
+  .question-text {
+    font-weight: 600;
+    margin-bottom: 12px;
+    white-space: pre-line;
+  }
+
+  .quote-box {
+    background: #f8fafc;
+    border-left: 4px solid #64748b;
+    padding: 10px 14px;
+    margin: 10px 0 14px 0;
+    font-style: italic;
+    color: #334155;
+    border-radius: 0 6px 6px 0;
+    white-space: pre-line;
+    font-weight: 400;
+  }
+
+  /* Đáp án trắc nghiệm 4 lựa chọn */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    line-height: 1.45;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background-color: var(--correct-bg) !important;
+    border-color: var(--correct-border) !important;
+    color: var(--correct-text) !important;
+    font-weight: 600;
+  }
+
+  .option-btn.wrong {
+    background-color: var(--wrong-bg) !important;
+    border-color: var(--wrong-border) !important;
+    color: var(--wrong-text) !important;
+    font-weight: 600;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { color: var(--correct-border); }
+  .feedback.err { color: var(--wrong-border); }
+
+  /* Đúng / Sai */
+  .tf-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    background: #f8fafc;
+  }
+
+  .tf-item.correct-row {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+  }
+
+  .tf-item.wrong-row {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+  }
+
+  .tf-text {
+    flex: 1 1 320px;
+    font-size: 0.94rem;
+  }
+
+  .tf-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .tf-btn {
+    padding: 7px 14px;
+    border-radius: 6px;
+    border: 1.5px solid var(--border);
+    background: #ffffff;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tf-btn:hover:not(:disabled) {
+    background: #e2e8f0;
+  }
+
+  .tf-btn:disabled {
+    cursor: default;
+  }
+
+  .tf-btn.selected-correct {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  .tf-btn.selected-wrong {
+    background: #f97316;
+    border-color: #ea580c;
+    color: #ffffff;
+  }
+
+  .tf-btn.reveal-correct {
+    background: #bbf7d0;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  .tf-note {
+    width: 100%;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: none;
+  }
+  .tf-note.show { display: block; }
+
+  .footer-actions {
+    text-align: center;
+    margin: 28px 0 40px 0;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  #summary-box {
+    display: none;
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(30, 64, 175, 0.12);
+  }
+
+  #summary-box h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+  }
+
+  @media (max-width: 600px) {
+    .tf-actions { width: 100%; }
+    .tf-btn { flex: 1; text-align: center; }
+    .sticky-bar { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>ÔN TẬP LỊCH SỬ 11 NÂNG CAO TỔNG HỢP</h1>
+    <p>Bài tập tương tác gồm Phần I (Trắc nghiệm 4 lựa chọn) &amp; Phần II (Trắc nghiệm Đúng / Sai)</p>
+  </header>
+
+  <!-- Màn hình điền tên trước khi làm bài -->
+  <div id="login-screen">
+    <h2>Thông tin học sinh</h2>
+    <p>Vui lòng nhập đầy đủ họ tên của em trước khi bắt đầu làm bài.</p>
+    <div class="input-group">
+      <label for="student-name">Họ và tên học sinh:</label>
+      <input type="text" id="student-name" placeholder="Ví dụ: Nguyễn Văn An">
+    </div>
+    <div class="input-group">
+      <label for="student-class">Lớp (không bắt buộc):</label>
+      <input type="text" id="student-class" placeholder="Ví dụ: 11A1">
+    </div>
+    <div id="login-error" class="error-msg">Vui lòng nhập họ và tên để bắt đầu làm bài!</div>
+    <button class="btn" id="start-btn">Bắt đầu làm bài</button>
+  </div>
+
+  <!-- Màn hình làm bài -->
+  <div id="quiz-screen">
+    <div class="sticky-bar">
+      <div class="student-info" id="display-student">Học sinh: ...</div>
+      <div class="score-badges">
+        <span class="badge" id="progress-badge">Đã làm: 0/84 ý</span>
+        <span class="badge green" id="correct-badge">Đúng: 0</span>
+        <span class="badge orange" id="wrong-badge">Sai: 0</span>
+      </div>
+    </div>
+
+    <div class="section-title">PHẦN I. CÂU HỎI TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN LỰA CHỌN (52 câu)</div>
+    <div id="mcq-container"></div>
+
+    <div class="section-title">PHẦN II. CÂU HỎI TRẮC NGHIỆM ĐÚNG – SAI (8 câu, mỗi câu 4 ý)</div>
+    <div id="tf-container"></div>
+
+    <div class="footer-actions">
+      <button class="btn" id="summary-btn">Xem tổng kết kết quả</button>
+      <button class="btn btn-secondary" id="reset-btn">Làm lại từ đầu</button>
+    </div>
+
+    <div id="summary-box"></div>
+  </div>
+</div>
+
+<script>
+// Dữ liệu Phần I: 52 câu trắc nghiệm 4 lựa chọn (đã đánh số lại từ 1 đến 52, loại bỏ các câu trùng hệt nếu có)
+// Lưu ý: giữ nguyên câu hỏi gốc trong tài liệu, sắp xếp thứ tự 1 -> 52.
+const mcqQuestions = [
+  {
+    q: "Nội dung nào sau đây phản ánh đúng ý nghĩa cải cách của vua Lê Thánh Tông thế kỉ XV?",
+    options: [
+      "A. Đưa đất nước thoát khỏi tình trạng khủng hoảng trầm trọng",
+      "B. Nâng cao tiềm lực quốc gia Đại Việt, đẩy lùi nguy cơ ngoại xâm cận kề",
+      "C. Tạo cơ sở cho Vương triều Lê sơ phát triển vững mạnh đất nước hưng thịnh",
+      "D. Hoàn thành thống nhất đất nước về mặt lãnh thổ và hành chính"
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Cuộc khởi nghĩa nào sau đây của quân dân Việt Nam có đặc điểm độc đáo: sự khởi đầu và kết thúc cuộc khởi nghĩa là một hội thề lịch sử có ý nghĩa to lớn?",
+    options: [
+      "A. Khởi nghĩa Hai Bà Trưng",
+      "B. Khởi nghĩa Bà Triệu",
+      "C. Khởi nghĩa Lý Bí",
+      "D. Khởi nghĩa Lam Sơn"
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nhà bác học lớn được ví như Bách khoa toàn thư của Việt Nam là",
+    options: [
+      "A. Trần Hưng Đạo.",
+      "B. Tuệ Tĩnh.",
+      "C. Lê Quý Đôn.",
+      "D. Nguyễn Du."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Những câu thơ sau của thượng tướng Trần Quang Khải nhắc đến cuộc kháng chiến nào sau đây?",
+    quote: "Chương Dương cướp giáo giặc\nHàm Tử bắt quân thù\nThái bình nên gắng sức\nNon nước ấy ngàn thu\n(Hồi giá về kinh)",
+    options: [
+      "A. Kháng chiến chống quân Tống 1075 – 1077",
+      "B. Kháng chiến chống quân Nguyên 1285",
+      "C. Kháng chiến chống quân Nguyên 1258",
+      "D. Kháng chiến chống quân Nguyên 1287 – 1288"
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Ý nào sau đây không phải là nội dung cải cách trên lĩnh vực văn hóa - giáo dục của Hồ Quý Ly và triều Hồ cuối thế kỉ XIV đầu thế kỉ XV?",
+    options: [
+      "A. Chấn chỉnh lại chế độ thi cử, mở rộng việc học.",
+      "B. Dùng chữ Nôm để chấn hưng văn hóa dân tộc.",
+      "C. Dịch sách từ chữ Hán sang chữ Nôm.",
+      "D. Không đề cao và chú trọng Nho giáo"
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nội dung nào sau đây phản ánh không đúng về danh nhân Nguyễn Trãi đối với lịch sử dân tộc Việt Nam?",
+    options: [
+      "A. Ông sáng tác thơ văn và âm nhạc tiêu biểu có giá trị và ý nghĩa sâu sắc.",
+      "B. Ông là nhà chính trị, quân sự, ngoại giao tài ba góp phần vào thắng lợi của khởi nghĩa Lam Sơn.",
+      "C. Ông là một nhà tư tưởng lớn của Việt Nam hòa quyện nhiều tôn giáo và tư tưởng nhân nghĩa, yêu nước.",
+      "D. Ông là người đề ra “ba kế sách dẹp giặc” trong kháng chiến chống quân Mông- Nguyên."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) và cuộc cải cách của vua Lê Thánh Tông (thế kỉ XV) có điểm khác biệt nào sau đây?",
+    options: [
+      "A. Củng cố chế độ quân chủ chuyên chế tập quyền.",
+      "B. Thành lập lục Bộ để giúp việc cho nhà vua.",
+      "C. Thành lập các cơ quan Nội các và Cơ mật viện.",
+      "D. Tăng cường quyền lực tuyệt đối của nhà vua."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Một trong những di sản lớn nhất trong cuộc cải cách của vua Minh Mạng (nửa đầu thế kỉ XIX) còn giá trị đến ngày nay là",
+    options: [
+      "A. cách thức tổ chức bộ máy nhà nước ở trung ương.",
+      "B. cách thức phân chia đơn vị hành chính cấp tỉnh.",
+      "C. ưu tiên bổ nhiệm quan lại là người ở địa phương.",
+      "D. tập trung cao độ quyền lực vào trong tay nhà vua."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Điểm khác biệt giữa cuộc kháng chiến chống Tống thời Lý (thế kỉ XI) và ba lần kháng chiến chống Mông-Nguyên thời Trần (thế kỉ XIII) là ở",
+    options: [
+      "A. lãnh đạo kháng chiến.",
+      "B. hình thức kháng chiến.",
+      "C. lực lượng tham gia.",
+      "D. đường lối chiến thuật."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Phát biểu nào đúng về chiến thắng Rạch Gầm – Xoài Mút năm 1785?",
+    options: [
+      "A. Đây là trận hợp đồng binh chủng đầu tiên trong lịch sử.",
+      "B. Đây là một trong những trận thủy chiến lớn nhất trong lịch sử.",
+      "C. Đây là trận phục kích mang tính chất du kích tiêu biểu trong lịch sử.",
+      "D. Đây là chiến thắng thể hiện rõ nghệ thuật “đánh điểm, diệt viện”."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Hiệp ước Hác-măng (1883) và Hiệp ước Pa-tơ-nốt (1884) được kí giữa triều đình nhà Nguyễn với thực dân Pháp không phải là sự kiện đánh dấu",
+    options: [
+      "A. thực dân Pháp căn bản hoàn thành xâm lược Việt Nam.",
+      "B. sự sụp đổ hoàn toàn của chế độ phong kiến Việt Nam.",
+      "C. Việt Nam chính thức đặt dưới sự “bảo hộ” của nước Pháp.",
+      "D. chấm dứt tư cách nhà nước phong kiến độc lập ở nước ta."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Tư tưởng nhân đạo trong cuộc kháng chiến chống Tống thế kỉ XI của quân dân Đại Việt không thể hiện ở",
+    options: [
+      "A. mục đích, tính chất kháng chiến.",
+      "B. hành động trong kháng chiến.",
+      "C. cách thức kết thúc kháng chiến.",
+      "D. cơ sở tiến hành kháng chiến."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nước đầu tiên xác lập chủ nghĩa xã hội ở châu Á là",
+    options: [
+      "A. Việt Nam.",
+      "B. Trung Quốc.",
+      "C. Mông Cổ.",
+      "D. Triều Tiên."
+    ],
+    answer: 2 // C (Mông Cổ 1924)
+  },
+  {
+    q: "Đầu thế kỷ XXI, Trung Quốc đạt được những tiến bộ vượt bậc trong các lĩnh vực nào sau đây?",
+    options: [
+      "A. Phát triển công nghiệp hàng không vũ trụ.",
+      "B. Xây dựng hệ thống định vị vệ tinh Bắc Đẩu.",
+      "C. Phát triển hạ tầng kĩ thuật số, đường sắt cao tốc.",
+      "D. Công nghệ thông tin - viễn thông thế hệ mới."
+    ],
+    answer: 3 // D (Theo SGK Lịch sử 11 CD/KNTT: những tiến bộ vượt bậc công nghệ thông tin - viễn thông thế hệ mới)
+  },
+  {
+    q: "Liên bang Cộng hòa xã hội chủ nghĩa Xô viết ra đời (1922) là một tất yếu lịch sử vì",
+    options: [
+      "A. Mĩ liên kết với các nước phương Tây thực hiện cuộc Chiến tranh lạnh chống lại Nga.",
+      "B. xuất phát từ nhiệm vụ khôi phục kinh tế, xây dựng chủ nghĩa xã hội và bảo vệ đất nước.",
+      "C. xu thế toàn cầu hóa và xu thế liên kết khu vực đã trở thành phổ biến trên thế giới.",
+      "D. Nga muốn thành lập một hệ thống xã hội chủ nghĩa kéo dài từ châu Âu sang châu Á"
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Nội dung nào sau đây là cơ sở khẳng định con đường đi lên chủ nghĩa xã hội là phù hợp với thực tiễn và xu thế phát triển của thời đại trong thế kỷ XXI?",
+    options: [
+      "A. Sự mở rộng phạm vi không gian của hệ thống xã hội chủ nghĩa trên thế giới.",
+      "B. Những ưu thế ngày càng lớn của phe xã hội chủ nghĩa so với tư bản chủ nghĩa.",
+      "C. Thành tựu của công cuộc đổi mới, cải cách của các nước xã hội chủ nghĩa.",
+      "D. Sự lựa chọn con đường đi lên chủ nghĩa xã hội của nhiều nước trên thế giới."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Trong quá trình xâm lược Việt Nam (1858 - 1884), thực dân Pháp đã",
+    options: [
+      "A. nhanh chóng xâm lược được Việt Nam nhờ nội bộ nhà Nguyễn bất hoà.",
+      "B. kết hợp quân sự với âm mưu chia rẽ nội bộ triều đình nhà Nguyễn.",
+      "C. mất thời gian xâm lược lâu nhất do quân dân nhà Nguyễn chiến đấu anh dũng.",
+      "D. nhanh chóng bình định được nước ta bằng chiến thuật đánh nhanh thắng nhanh."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Thắng lợi nào sau đây trong lịch sử dân tộc Việt Nam từ thực hiện nhiệm vụ giai cấp sang nhiệm vụ dân tộc?",
+    options: [
+      "A. Chiến thắng Bạch Đằng năm 938.",
+      "B. Chiến thắng Bạch Đằng 981.",
+      "C. Chiến thắng Như Nguyệt năm 1077.",
+      "D. Chiến thắng Rạch Gầm - Xoài Mút."
+    ],
+    answer: 3 // D (Tây Sơn lật đổ chúa Nguyễn, tiến ra đánh Xiêm)
+  },
+  {
+    q: "Trong cuộc kháng chiến chống quân Thanh năm 1789, trận Ngọc Hồi đã",
+    options: [
+      "A. tạo đà cho thắng lợi quyết định tại Đống Đa, đập tan hệ thống phòng thủ của địch ở Thăng Long.",
+      "B. tạo đà cho thắng lợi quyết định tại Đống Đa và giải phóng hoàn toàn kinh thành Thăng Long.",
+      "C. trận quyết chiến kết thúc hoàn toàn cuộc kháng chiến chống quân Thanh của nhân dân ta.",
+      "D. quyết định, “tử huyệt”, gây thiệt hại nặng nề cho quân Thanh và đè bẹp tinh thần địch."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Năm 1858, thực dân Pháp đã liên minh với nước nào sau đây để xâm lược Việt Nam?",
+    options: [
+      "A. Tây Ban Nha.",
+      "B. Bồ Đào Nha.",
+      "C. Hà Lan.",
+      "D. Trung Quốc."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Nội dung nào sau đây là điểm tương đồng trong các cuộc kháng chiến chống ngoại xâm của quân dân Việt Nam từ thế kỉ X đến thế kỉ XVIII?",
+    options: [
+      "A. Chống lại các kẻ thù đến từ phong kiến phương Bắc.",
+      "B. Kẻ thù có cùng chung phương thức sản xuất với Việt Nam.",
+      "C. Có sự kết hợp giữa hoạt động quân sự, chính trị, binh vận.",
+      "D. Chống lại kẻ thù đang trong giai đoạn phát triển cực thịnh."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Mục đích thành lập của tổ chức ASEAN là thúc đẩy hòa bình và ổn định khu vực thông qua việc",
+    options: [
+      "A. tôn trọng công lý và nguyên tắc luật pháp trong quan hệ giữa các quốc gia thành viên.",
+      "B. ra sức mở rộng quan hệ với các cường quốc thuộc các trung tâm quyền lực của thế giới.",
+      "C. giúp đỡ lẫn nhau về mặt kinh tế, quân sự, khoa học - kĩ thuật giữa các nước thành viên.",
+      "D. đề cao công tác nghiên cứu khoa học - kĩ thuật ở các nước thuộc khu vực Đông Nam Á."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Quá trình mở rộng thành viên của tổ chức ASEAN có ý nghĩa nào sau đây?",
+    options: [
+      "A. Hoàn thiện sự phát triển từ hợp tác ngoại khối sang hợp tác nội khối của ASEAN.",
+      "B. Khởi đầu quá trình chuyển từ đối thoại, hợp tác sang chạy đua vũ trang ở khu vực.",
+      "C. Phát huy được tiềm năng và hạn chế được mọi rủi ro đến từ tác động ngoài khu vực.",
+      "D. Chứng tỏ sự đối thoại, hợp tác, linh hoạt trong việc tìm tiếng nói chung của các thành viên."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Sau Cách mạng tháng Hai năm 1917, chính quyền cách mạng của quần chúng nhân dân được thiết lập ở nước Nga được gọi là",
+    options: [
+      "A. chính phủ tư sản lâm thời.",
+      "B. chính phủ dân tộc dân chủ.",
+      "C. chính quyền Xô viết.",
+      "D. chính phủ dân chủ cộng hòa."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Cách mạng tháng Hai năm 1917 ở Nga đã lật đổ",
+    options: [
+      "A. chế độ quân chủ chuyên chế.",
+      "B. chế độ độc tài quân sự.",
+      "C. chính phủ tư sản lâm thời.",
+      "D. Chính quyền Xô viết."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Nội dung nào sau đây phản ánh đúng sự ra đời của Liên bang Cộng hòa xã hội chủ nghĩa Xô viết năm 1922?",
+    options: [
+      "A. Phù hợp với lợi ích chung của các dân tộc trên đất nước Xô viết.",
+      "B. Phù hợp với xu thế phát triển chung của thế giới lúc bấy giờ.",
+      "C. Đáp ứng được nhiệm vụ cấp bách trong đấu tranh chống ngoại xâm.",
+      "D. Chưa phù hợp với nguyện vọng các dân tộc trên đất nước Xô viết."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Một trong những nguyên nhân chủ quan dẫn đến sự sụp đổ của chế độ xã hội chủ nghĩa ở Liên Xô và Đông Âu là",
+    options: [
+      "A. sự chống phá của các thế lực thù địch.",
+      "B. đường lối lãnh đạo chủ quan, duy ý chí.",
+      "C. không chịu tiến hành cải tổ đất nước.",
+      "D. niềm tin của các tầng lớp nhân dân suy giảm."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Từ năm 1991 đến nay, quốc gia nào sau đây không xây dựng chủ nghĩa xã hội?",
+    options: [
+      "A. Trung Quốc.",
+      "B. Cuba.",
+      "C. Ấn Độ.",
+      "D. Việt Nam."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Một trong những cuộc kháng chiến thắng lợi tiêu biểu của dân tộc Việt Nam trước Cách mạng tháng Tám năm 1945 là",
+    options: [
+      "A. kháng chiến chống quân Nam Hán thế kỉ X",
+      "B. kháng chiến chống quân Triệu thế kỉ II TCN",
+      "C. kháng chiến chống quân Minh thế kỉ XV",
+      "D. kháng chiến chống thực dân Pháp thế kỉ XIX."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Trận quyết chiến chiến lược trong cuộc kháng chiến chống quân xâm lược Thanh năm 1789 diễn ra tại",
+    options: [
+      "A. sông Bạch Đằng.",
+      "B. sông Như Nguyệt.",
+      "C. đồn Ngọc Hồi - Đống Đa.",
+      "D. cửa ải Chi Lăng."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Nội dung nào sau đây phản ánh không đúng ý nghĩa của các cuộc chiến tranh bảo vệ Tổ quốc trong lịch sử dân tộc Việt Nam?",
+    options: [
+      "A. Hình thành và nâng cao lòng yêu nước, tự hào dân tộc",
+      "B. Tô đậm nhiều truyền thống tốt đẹp của dân tộc",
+      "C. Để lại nhiều bài học kinh nghiệm sâu sắc",
+      "D. Tác động lớn đến chính sách của bộ máy lãnh đạo"
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nội dung nào sau đây phản ánh đặc điểm nổi bật của khởi nghĩa Lam Sơn giai đoạn 1418 – 1423?",
+    options: [
+      "A. Liên tục bị quân Minh vây hãm và phải rút lui ba lần lên núi Chí Linh.",
+      "B. Chuyển hướng vào Nghệ An, mở rộng địa bàn hoạt động vào phía nam.",
+      "C. Đánh bại các cuộc vây quét của quân Minh, làm chủ vùng đất Thanh Hoá, Nghệ An.",
+      "D. Tổ chức các trận quyết chiến chiến lược và giành thắng lợi nhanh chóng."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Một trong những đặc điểm nổi bật của khởi nghĩa Lam Sơn là",
+    options: [
+      "A. kết hợp giữa hoạt động quân sự, chính trị, ngoại giao chống lại kẻ thù",
+      "B. từ khởi nghĩa nông dân phát triển thành chiến tranh giải phóng dân tộc",
+      "C. kết hợp giải phóng dân tộc với xóa bỏ tình trạng chia cắt đất nước",
+      "D. bùng nổ trong bối cảnh ta đã xây dựng được lực lượng lớn mạnh."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "“Cuộc bại trận năm Giáp Thìn” của quân Xiêm được nhắc đến trong đoạn tư liệu là:",
+    quote: "“Người Xiêm từ sau cuộc bại trận năm Giáp Thìn (năm 1785), miệng tuy nói khoác mà lòng thì sợ Tây Sơn như sợ cọp”\n(Quốc sử quán triều Nguyễn, Đại Nam thực lục, tập 1, NXB Giáo dục, Hà Nội, 2002, trang 227, 228)",
+    options: [
+      "A. Chi Lăng – Xương Giang",
+      "B. Ngọc Hồi – Đống Đa",
+      "C. Rạch Gầm – Xoài Mút",
+      "D. Chương Dương, Hàm Tử."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Những câu thơ trên là lời thề mở đầu cho cuộc khởi nghĩa nào sau đây?",
+    quote: "“Một xin rửa sạch nước thù\nHai xin đem lại nghiệp xưa họ Hùng\nBa kẻo oan ức lòng chồng\nBốn xin vẻn vẹn sở công lênh này”",
+    options: [
+      "A. Khởi nghĩa Hai Bà Trưng",
+      "B. Khởi nghĩa Lý Bí",
+      "C. Khởi nghĩa Bà Triệu",
+      "D. Khởi nghĩa Phùng Hưng"
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Cơ quan nào của Liên hợp quốc chịu trách nhiệm chính trong việc duy trì hoà bình và an ninh thế giới?",
+    options: [
+      "A. Đại hội đồng.",
+      "B. Ban thư ký.",
+      "C. Hội đồng bảo an.",
+      "D. Tòa án quốc tế."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Nguyên nhân chủ yếu dẫn tới cục diện hai cực, hai phe sau Chiến tranh thế giới thứ hai là gì?",
+    options: [
+      "A. Do sự đối lập về mục tiêu và chiến lược giữa hai cường quốc Liên Xô và Mỹ.",
+      "B. Mâu thuẫn về vấn đề thị trường và thuộc địa của các nước tư bản chủ nghĩa.",
+      "C. Trật tự thế giới có quá nhiều mâu thuẫn của các nước bại trận và thắng trận.",
+      "D. Ý muốn tiêu diệt Liên Xô của giới tư bản ở Mỹ để độc chiếm nguồn dầu mỏ."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Nhận xét nào sau đây phản ánh đúng đóng góp của Ngô Quyền đối với lịch sử dân tộc Việt Nam?",
+    options: [
+      "A. Chấm dứt hoàn toàn âm mưu xâm lược Việt Nam của phong kiến phương Bắc.",
+      "B. Đặt nền móng cho việc hình thành nhà nước quân chủ quan liêu ở Việt Nam.",
+      "C. Chấm dứt nghìn năm Bắc thuộc, mở ra thời kì độc lập lâu dài cho dân tộc.",
+      "D. Mở đầu truyền thống kết thúc chiến tranh bằng con đường ngoại giao của dân tộc."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Sự kiện Mỹ và Liên Xô tuyên bố chấm dứt Chiến tranh lạnh (12-1989) có tác động nào sau đây đến khu vực Đông Nam Á?",
+    options: [
+      "A. Tạo điều kiện thuận lợi cho các nước tuyên bố độc lập.",
+      "B. Thúc đẩy phong trào giải phóng dân tộc phát triển.",
+      "C. Thúc đẩy sự ra đời của Hiệp hội các quốc gia Đông Nam Á.",
+      "D. Tạo điều kiện thuận lợi để ASEAN mở rộng thành viên."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Cuộc cải cách của vua Minh Mạng nửa đầu thế kỉ XIX đã đưa đến kết quả nào sau đây?",
+    options: [
+      "A. Xác lập mô hình quản lý nhà nước hoàn toàn độc đáo so với thế giới lúc bấy giờ.",
+      "B. Xác lập nền quân chủ chuyên chế trung ương tập quyền cao độ mang tính quan liêu.",
+      "C. Phát triển thịnh trị đạt đến đỉnh cao trong lịch sử của chế độ quân chủ Việt Nam.",
+      "D. Xác lập nền quân chủ chuyên chế trung ương tập quyền cao độ mang tính quý tộc."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Năm 1285, nhà Trần tổ chức Hội nghị nào để thống nhất ý kiến nhân dân trước cuộc kháng chiến chống quân Nguyên xâm lược?",
+    options: [
+      "A. Hội thề Đông Quan.",
+      "B. Hội thề Lũng Nhai.",
+      "C. Hội nghị Bình Than.",
+      "D. Hội nghị Diên Hồng."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nội dung nào dưới đây là thành tựu công nghệ mới mà Trung Quốc đạt được trong công cuộc cải cách và mở cửa hiện nay?",
+    options: [
+      "A. Phóng tàu Thần Châu vào không gian.",
+      "B. Thông tin- viễn thông thế hệ mới.",
+      "C. Xây dựng hệ thống định vị vệ tinh Bắc Đẩu.",
+      "D. Phát triển hạ tầng kĩ thuật số, trung tâm dữ liệu hiện đại."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Điểm mấu chốt phân biệt “kháng chiến” và “khởi nghĩa” trong chiến tranh bảo vệ Tổ quốc Việt Nam trước Cách mạng tháng Tám là",
+    options: [
+      "A. sự tồn tại của chính quyền tự chủ.",
+      "B. là hình thức xâm lược của kẻ thù.",
+      "C. hành động bảo vệ chính quyền tự chủ.",
+      "D. giành lại chính quyền tự chủ."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Sách giáo khoa Lịch sử 11 có viết: “Chiến tranh bảo vệ Tổ quốc là cuộc chiến tranh chính nghĩa...”. Tính chất chính nghĩa của cuộc chiến tranh được nhận biết chủ yếu dựa trên cơ sở nào?",
+    options: [
+      "A. Hình thức tiến hành chiến tranh.",
+      "B. Lực lượng tiến hành chiến tranh.",
+      "C. Mục đích của chiến tranh.",
+      "D. Phương châm tiến hành chiến tranh."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Nội dung nào phản ánh điểm tương đồng của cuộc kháng chiến chống Tống thời Lý, chống Mông- Nguyên thời Trần và chống quân Xiêm của phong trào Tây Sơn?",
+    options: [
+      "A. Có kế sách đánh giặc đúng đắn, linh hoạt, sáng tạo.",
+      "B. Đều tiến hành chống phong kiến phương Bắc.",
+      "C. Đều do các tướng lĩnh triều đình chỉ huy tài giỏi.",
+      "D. Sử dụng tối đa chính sách “vườn không nhà trống”."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Cuộc kháng chiến chống Pháp (1945 - 1954) của quân dân Việt Nam là sự tiếp nối cuộc cách mạng dân tộc dân chủ nhân dân ở giai đoạn trước đó, được thể hiện thông qua nội dung nào dưới đây?",
+    options: [
+      "A. Đánh bại thực dân Pháp xâm lược và từng bước gây dựng chế độ mới.",
+      "B. Thực hiện thắng lợi hoàn toàn nhiệm vụ phản đế, phản phong.",
+      "C. Thực hiện nhiệm vụ xây dựng chủ nghĩa xã hội trong kháng chiến.",
+      "D. Thông qua luật “cải cách ruộng đất” tháng 12/1953."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Đặc điểm nổi bật chủ nghĩa xã hội ở Đông Âu (từ năm 1949 đến giữa những năm 70 của thế kỉ XX) là",
+    options: [
+      "A. thực hiện và hoàn thành những nhiệm vụ của cách mạng dân chủ nhân dân.",
+      "B. thực hiện công nghiệp hóa, quốc hữu hóa các nhà máy, xí nghiệp.",
+      "C. trở thành những nước có nền nông nghiệp phát triển nhất thế giới.",
+      "D. thực hiện những nhiệm vụ của công cuộc xây dựng chủ nghĩa xã hội."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Đọc đoạn tư liệu sau. Đoạn trích trên nói về:",
+    quote: "“Chẳng những giai cấp lao động và nhân dân Việt Nam ta có thể tự hào, mà giai cấp lao động và những dân tộc bị áp bức nơi khác cũng có thể tự hào rằng: Lần này là lần đầu tiên trong lịch sử cách mạng của các dân tộc thuộc địa và nửa thuộc địa, một Đảng mới 15 tuổi đã lãnh đạo cách mạng thành công, đã nắm chính quyền toàn quốc”.",
+    options: [
+      "A. ý nghĩa Cách mạng tháng Tám năm 1945.",
+      "B. nguyên nhân thắng lợi Cách mạng tháng Tám năm 1945.",
+      "C. ý nghĩa dân tộc Cách mạng tháng Tám năm 1945.",
+      "D. ảnh hưởng của Cách mạng tháng Tám 1945 với phong trào cách mạng thế giới."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Thắng lợi của cuộc kháng chiến chống quân xâm lược Mông- Nguyên lần 2 của quân dân nhà Trần (1285) gắn liền với vai trò lãnh đạo của",
+    options: [
+      "A. Trần Nhân Tông và Trần Quốc Tuấn.",
+      "B. Trần Thái Tông và Trần Quốc Tuấn.",
+      "C. Trần Nhân Tông và Trần Thủ Độ.",
+      "D. Trần Thánh Tông và Trần Quốc Tuấn."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Sau khi đánh bại quân Thanh xâm lược (1789), chính quyền của vua Quang Trung đã",
+    options: [
+      "A. đánh bại tập đoàn vua Lê – chúa Trịnh ở Đàng Ngoài, thống nhất đất nước.",
+      "B. đóng đô ở Phú Xuân, kiểm soát phía bắc Đàng Trong và toàn bộ Đàng Ngoài cũ.",
+      "C. xây dựng kinh thành ở Huế, kiểm soát toàn bộ Đàng Trong và Đàng Ngoài.",
+      "D. đặt kinh đô ở Nghệ An, kiểm soát toàn bộ Đàng Trong và Đàng Ngoài cũ."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Danh nhân nào sau đây có công lao trong việc xây dựng mối quan hệ bang giao giữa Đại Việt với các nước láng giềng ở thế kỷ XVIII?",
+    options: [
+      "A. Tuệ Tĩnh.",
+      "B. Nguyễn Du.",
+      "C. Chu Văn An.",
+      "D. Lê Quý Đôn."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nội dung nào dưới đây không phản ánh đúng ý nghĩa của phong trào Tây Sơn (1771 - 1789)?",
+    options: [
+      "A. Đập tan các thế lực ngoại xâm hùng mạnh, bảo vệ vững chắc nền độc lập dân tộc.",
+      "B. Lật đổ chính quyền phong kiến Nguyễn - Trịnh, xoá bỏ tình trạng chia cắt đất nước.",
+      "C. Từ một cuộc khởi nghĩa địa phương đã phát triển thành phong trào dân tộc rộng lớn.",
+      "D. Đập tan âm mưu thủ tiêu nền văn hoá Đại Việt, mở ra thời kì phát triển mới của đất nước."
+    ],
+    answer: 3 // D
+  },
+  {
+    q: "Nội dung nào sau đây không phải là bài học lịch sử của các cuộc khởi nghĩa và chiến tranh giải phóng dân tộc của nhân dân ta (từ thế kỉ III TCN đến cuối thế kỉ XIX)?",
+    options: [
+      "A. Xây dựng khối đại đoàn kết toàn dân.",
+      "B. Nâng cao năng lực lãnh đạo của Đảng.",
+      "C. Xây dựng lực lượng chống giặc ngoại xâm.",
+      "D. Nghệ thuật quân sự đánh giặc giữ nước."
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Nội dung nào sau đây lý giải không đúng về nhận định: “Với vị trí địa chiến lược quan trọng, trong nhiều thế kỉ, Việt Nam là quốc gia thường xuyên trở thành đối tượng nhòm nhó, can thiệp và xâm lược của các thế lực bên ngoài”?",
+    options: [
+      "A. Là địa bàn tiền tiêu của Đông Nam Á từ phía bắc, cửa ngõ tiến vào bán đảo Trung Ấn",
+      "B. Là trung tâm kinh tế - tài chính duy nhất của thế giới, nhiều nước lớn muốn giao thương",
+      "C. Liền kề Trung Quốc, án ngữ biển Đông, là cầu nối giữa Đông Nam Á lục địa với hải đảo",
+      "D. Nằm trên tuyến đường giao thông, giao thương lâu đời và quan trọng giữa các nước lớn"
+    ],
+    answer: 1 // B
+  },
+  {
+    q: "Một trong những điểm khác biệt của cuộc khởi nghĩa Lam Sơn (1418 – 1427) so với cuộc kháng chiến chống quân Tống xâm lược (1075 – 1077) là",
+    options: [
+      "A. sử dụng kế sách “tiên phát chế nhân”.",
+      "B. sử dụng kế sách “vườn không nhà trống”.",
+      "C. diễn ra khi đất nước bị mất độc lập.",
+      "D. được đông đảo nhân dân tham gia."
+    ],
+    answer: 2 // C
+  },
+  {
+    q: "Nội dung nào sau đây phản ánh không đúng về tầm quan trọng chiến lược của quần đảo Hoàng Sa và quần đảo Trường Sa trong khu vực Biển Đông?",
+    options: [
+      "A. Xây dựng các trung tâm nghiên cứu để duy trì và phát triển các di sản văn hóa thiên nhiên.",
+      "B. Phát triển bền vững một số ngành kinh tế biển như du lịch, nuôi trồng và chế biến thủy sản.",
+      "C. Giúp kiểm soát và đảm bảo an ninh cho các tuyến đường giao thông trên biển, trên không.",
+      "D. Xây dựng thành cơ sở hậu cần - kĩ thuật phục vụ hoạt động kinh tế tại các đảo, quần đảo."
+    ],
+    answer: 0 // A
+  },
+  {
+    q: "Năm 1258, trong cuộc kháng chiến chống quân Mông Cổ xâm lược, quân dân nhà Trần đã giành thắng lợi vang dội tại",
+    options: [
+      "A. sông Như Nguyệt.",
+      "B. Chi Lăng - Xương Giang.",
+      "C. sông Bạch Đằng.",
+      "D. Đông Bộ Đầu."
+    ],
+    answer: 3 // D
+  }
+];
+
+// Dữ liệu Phần II: 8 câu trắc nghiệm Đúng - Sai (đánh số lại từ 1 đến 8)
+const tfQuestions = [
+  {
+    q: "Đọc đoạn tư liệu sau:",
+    quote: "“Trong kháng chiến chống ngoại xâm, nhất là đối với một kẻ thù hung bạo và có tiềm lực mạnh, tổ tiên chúng ta còn phải chú ý đặc biệt đến việc củng cố nội bộ lãnh thổ. Phải xây dựng đường sá, cầu cống, vét sông, khơi nguồn thường xuyên để có thể nhanh chóng chuyển quân rút lui chiến lược hay tổng phản công nhanh chóng,…”\n(Trương Hữu Quýnh, “Tác dụng của kháng chiến chống ngoại xâm đối với sự hình thành của dân tộc Việt Nam”, Tạp chí Nghiên cứu Lịch sử, số 5, 1981, tr.23)",
+    items: [
+      { label: "a)", text: "Việc xây dựng đường sá, cầu cống, vét sông, khơi nguồn của tổ tiên ta chỉ nhằm mục đích phục vụ cho kháng chiến.", ans: false },
+      { label: "b)", text: "Củng cố nội bộ lãnh thổ là chính sách quan trọng của cha ông ta khi luôn phải đối phó với kẻ thù xâm lược hùng mạnh.", ans: true },
+      { label: "c)", text: "Đoạn trích cung cấp thông tin về ý nghĩa của chiến tranh bảo vệ Tổ quốc trong việc hình thành nên truyền thống dân tộc.", ans: false },
+      { label: "d)", text: "Kháng chiến chống ngoại xâm có tác động lớn đến chính sách quản lý đất nước của các vương triều trong lịch sử.", ans: true }
+    ]
+  },
+  {
+    q: "Đọc đoạn tư liệu sau đây:",
+    quote: "“Việt Nam trở thành thuộc địa Pháp hoàn toàn không phải do định mệnh. Đó là một tai họa mà một dân tộc có mấy nghìn năm văn hiến phải chịu đựng một cách vô cùng oan ức. Bởi vì trong hoàn cảnh lịch sử lúc đó, dân tộc ta vẫn có những điều kiện để bảo vệ nền độc lập dân tộc của mình.”\n(Lịch sử Việt Nam - tập II (1858-1945). Viện Khoa học xã hội Việt Nam biên soạn, tái bản năm 2004. Tr.12)",
+    items: [
+      { label: "a)", text: "Đoạn trích cung cấp thông tin về quá trình kháng chiến chống thực dân Pháp của triều Nguyễn.", ans: true },
+      { label: "b)", text: "Một trong những nguyên nhân dẫn đến thất bại trong kháng chiến chống Pháp của triều Nguyễn là do triều đình không lãnh đạo nhân dân kháng chiến ngay từ đầu, bỏ lỡ nhiều cơ hội tấn công địch.", ans: true },
+      { label: "c)", text: "Sự lạc hậu về mọi mặt của Việt Nam lúc đó là nguyên nhân sâu xa dẫn tới sự thất bại trong kháng chiến chống Pháp xâm lược.", ans: true },
+      { label: "d)", text: "Từ thế kỉ XI đến thế kỉ XIX, có hai triều đại phong kiến Việt Nam đã thất bại trong cuộc kháng chiến chống ngoại xâm, để nước ta rơi vào ách thống trị của ngoại bang.", ans: true } // Hồ và Nguyễn
+    ]
+  },
+  {
+    q: "Đọc đoạn tư liệu sau đây:",
+    quote: "“Thăng Long yên tĩnh trống không. Quân Mông Cổ tiến vào một kinh đô vắng lặng. Chúng sục sạo khắp nơi, chỉ tìm thấy trong nhà ngục những sứ giả mà Uriangkhađai đã phái vào Đại Việt trước đây đang gục đầu trên mặt đất. Sách Nguyên sử loại biên chép: “Ngột Lương Hợp Thái kéo quân vào đô thành thấy 3 người sai sang trước đang bị giam trong ngục, người nào cũng bị những thanh tre bó chặt vào mình, sát hằn trên da, khi cởi trói thì một người đã chết.” Bọn giặc điên cuồng tàn phá kinh thành giết hại những người ở lại”.\n(Trương Hữu Quýnh (Chủ biên), Đại Cương lịch sử Việt Nam – Tập 1 – NXB GD – Năm 2004 – Tr. 220)",
+    items: [
+      { label: "a)", text: "Đoạn tư liệu nói về kế hoạch “thanh dã” của nhà Trần trong cuộc kháng chiến chống quân xâm lược Mông Cổ những năm 50 của thế kỷ XIII.", ans: true },
+      { label: "b)", text: "“Thăng Long yên tĩnh trống không” gây khó khăn cho quân Mông Cổ về công tác hậu cần là nguyên nhân chủ yếu khiến quân Mông Cổ bại trận khi xâm lược Đại Việt.", ans: false },
+      { label: "c)", text: "Thăng Long với kế hoạch “thanh dã” đã giáng đòn chí tử vào chiến lược “đánh nhanh, thắng nhanh”, “lấy chiến tranh nuôi chiến tranh” của quân Mông Cổ.", ans: true },
+      { label: "d)", text: "Thăng Long - Hà Nội là nơi đã từng sử dụng kế hoạch “thanh dã” chống lại các cuộc tấn công xâm lược quy mô lớn của cả phong kiến phương Bắc và thực dân, đế quốc phương Tây bảo vệ nền độc lập dân tộc.", ans: true }
+    ]
+  },
+  {
+    q: "Đọc đoạn tư liệu sau đây:",
+    quote: "“Sự chấm dứt Chiến tranh lạnh và sự sụp đổ của hệ thống xã hội chủ nghĩa (XHCN) thế giới đã kết thúc thời kì thế giới hai cực, chấm dứt sự đối đầu của hai hệ thống chính trị, kinh tế, xã hội, mở ra một thời kì hội nhập kinh tế toàn cầu thực sự với sự chuyển đổi của hầu hết các quốc gia từng là XHCN, các quốc gia đang phát triển sang kinh tế thị trường, mở cửa hội nhập kinh tế quốc tế, xu thế hòa bình, hợp tác phát triển đã trở thành xu thế chính của thời đại. Đây là đặc trưng cực kỳ quan trọng”.\n(Đinh Công Tuấn. (2007). Những thay đổi của thế giới sau Chiến tranh lạnh (1991) và tác động của nó đến việc giảng dạy bộ môn Lịch sử bậc đại học hiện nay. Tạp chí Nghiên cứu Lịch sử, (12), 61.)",
+    items: [
+      { label: "a)", text: "Xu thế chính của thời đại sau khi Chiến tranh lạnh chấm dứt được đoạn tư liệu đề cập là hòa bình, ổn định, hợp tác phát triển, mở cửa hội nhập kinh tế quốc tế.", ans: true },
+      { label: "b)", text: "Hòa bình, ổn định, hợp tác phát triển, mở cửa hội nhập kinh tế quốc tế là ngọn cờ chủ yếu để các nước lớn tập hợp lực lượng sau khi Chiến tranh lạnh kết thúc.", ans: false },
+      { label: "c)", text: "Đặc trưng quan trọng nhất của trật tự thế giới sau Chiến tranh lạnh phù hợp với nguyện vọng kiến tạo một môi trường hòa bình của nhân loại tiến bộ trên thế giới.", ans: true },
+      { label: "d)", text: "Để chấm dứt sự cạnh tranh trên thế giới, các quốc gia chú trọng hợp tác, phát triển, mở cửa hội nhập kinh tế quốc tế sau khi Chiến tranh lạnh kết thúc hoàn toàn.", ans: false }
+    ]
+  },
+  {
+    q: "Cho đoạn tư liệu sau đây:",
+    quote: "“Vinh quang này thuộc về nhân dân Việt Nam anh hùng, mang trong mình dòng máu của Bà Trưng, Bà Triệu, của Lý Thường Kiệt, Trần Hưng Đạo, Lê Lợi, Quang Trung, [...], ngày nay dưới ngọn cờ của Đảng và Chủ tịch Hồ Chí Minh vĩ đại, đã nêu cao chủ nghĩa anh hùng cách mạng tuyệt vời, đạp bằng muôn trùng gian nan nguy hiểm, từ những ngày máu lửa của Xô viết Nghệ - Tĩnh, của khởi nghĩa Nam Kỳ đã làm nên thắng lợi huy hoàng của Cách mạng tháng Tám, từ chiến công Điện Biên Phủ lẫy lừng giáng đòn chí mạng vào chủ nghĩa thực dân cũ, đã tiến lên đánh bại hết chiến lược này đến chiến lược khác của chủ nghĩa thực dân mới, và cuối cùng giành toàn thắng trong cuộc tổng tiến công và nổi dậy tuyệt vời mùa Xuân năm 1975”.\n(Đảng Cộng sản Việt Nam, Văn kiện Đảng toàn tập, Tập 36 (1975), NXB Chính trị Quốc gia, Hà Nội, 2004, tr.199)",
+    items: [
+      { label: "a)", text: "Các nhân vật lịch sử được đề cập đến trong đoạn tư liệu đều là anh hùng dân tộc trong các cuộc khởi nghĩa và kháng chiến chống ngoại xâm của Việt Nam qua các thời kì.", ans: true },
+      { label: "b)", text: "Thắng lợi trong “cuộc tổng tiến công và nổi dậy tuyệt vời mùa Xuân năm 1975” đánh dấu sự sụp đổ hoàn toàn của chế độ Sài Gòn, chấm dứt ách thống trị của chủ nghĩa thực dân trên đất nước Việt Nam.", ans: true },
+      { label: "c)", text: "Cách mạng tháng Tám (1945), chiến dịch Điện Biên Phủ (1954) có sự kế thừa tinh thần đấu tranh anh hùng, tính chất cách mạng từ các cuộc khởi nghĩa và kháng chiến trong lịch sử.", ans: false },
+      { label: "d)", text: "Ý thức tự lực, tự cường, luôn nêu cao chủ nghĩa anh hùng cách mạng là bài học xuyên suốt trong lịch sử dựng nước và giữ nước của Việt Nam, được vận dụng sáng tạo trong sự nghiệp Đổi mới hiện nay.", ans: true }
+    ]
+  },
+  {
+    q: "Cho đoạn tư liệu sau:",
+    quote: "“Năm 1477, Lê Thánh Tông ban hành chế độ quân điền, chia ruộng đất công làng xã cho người dân, từ quan tam phẩm trở xuống đến binh lính, dân đinh, cư dân trong thôn xã theo tỉ lệ. Chính sách quân điền phủ định quyền chi phối ruộng đất công của làng xã theo tục lệ, buộc làng xã phải tuân thủ những nguyên tắc quy định về phân chia và hưởng thụ bộ phận ruộng đất công theo quy định của nhà nước. Trên nguyên tắc, ruộng đất công làng xã không được đem mua bán, chuyển nhượng, quyền đó thuộc về vua. Vua trở thành người chủ lớn nhất trong cả nước và nông dân làng xã trở thành tá điền của nhà nước, làng xã quản lí ruộng đất cho nhà nước trung ương và nhà vua”.\n(Phan Huy Lê, Lịch sử Việt Nam, tập 2, NXB Giáo dục, Hà Nội, trang 109)",
+    items: [
+      { label: "a)", text: "Việc chia ruộng đất công theo nguyên tắc của nhà nước nhằm góp phần đảm bảo sự công bằng và ổn định xã hội, người dân có ruộng đất để canh tác.", ans: true },
+      { label: "b)", text: "Đoạn tư liệu cho thấy, trong chế độ quân điền, ruộng đất công làng xã được phép mua bán, chuyển nhượng theo quy định của nhà nước.", ans: false },
+      { label: "c)", text: "Từ chế độ quân điền, có thể rút ra rằng việc quản lý đất đai tập trung vào nhà nước sẽ luôn đảm bảo công bằng tuyệt đối trong xã hội.", ans: false },
+      { label: "d)", text: "Vua trở thành “người chủ lớn nhất” trong cả nước phản ánh xu hướng tập quyền mạnh của nhà nước thời Lê Thánh Tông.", ans: true }
+    ]
+  },
+  {
+    q: "Đọc đoạn tư liệu sau đây:",
+    quote: "“Phản ứng lại với sự suy thoái và khủng hoảng của chế độ phong kiến, sự chia rẽ đất nước người Việt ở cả Đàng Trong và Đàng Ngoài, phong trào Tây Sơn bùng nổ, đại diện cho ý nguyện của người dân Việt, đại diện cho đa số những người dân lao động, những người buôn bán nhỏ, quét sạch chính quyền phong kiến quý tộc già cỗi, hủ bại và vị kỉ, chia rẽ, chạy theo ngoại bang, đã lập nên một thời rực rỡ, nhà Tây Sơn chiến thắng, nắm quyền (1778-1802)”.\n(Lương Ninh, Lịch sử Đông Nam Á, Nxb Giáo dục, 2008, tr.156)",
+    items: [
+      { label: "a)", text: "Phong trào Tây Sơn bùng nổ bắt nguồn từ mâu thuẫn xã hội ngày càng sâu sắc trong giai đoạn chế độ phong kiến khủng hoảng.", ans: true },
+      { label: "b)", text: "Với việc đánh bại các chính quyền phong kiến Nguyễn, Trịnh, Lê, phong trào Tây Sơn đã hoàn thành việc thống nhất đất nước cả về lãnh thổ sau nhiều thập kỉ bị chia cắt.", ans: false },
+      { label: "c)", text: "Phong trào Tây Sơn không những được sự ủng hộ to lớn của nông dân mà còn tranh thủ được các tầng lớp khác trong xã hội.", ans: true },
+      { label: "d)", text: "Chính quyền Tây Sơn sau khi thành lập đã có nhiều cải cách quan trọng, trong đó nổi bật là hoàn thành thống nhất đất nước về hành chính.", ans: false }
+    ]
+  },
+  {
+    q: "Đọc đoạn tư liệu sau:",
+    quote: "“Đại cáo bình Ngô là bài cáo được viết bằng chữ Hán, do Nguyễn Trãi soạn thảo năm 1428, thay lời Lê Lợi để tuyên cáo về việc đã giành thắng lợi trong cuộc khởi nghĩa Lam Sơn, khẳng định nền độc lập của quốc gia Đại Việt. Văn bản này vừa có giá trị đặc biệt đối với văn học, vừa giúp các nhà sử học tìm hiểu và trình bày lịch sử của cuộc khởi nghĩa Lam Sơn một cách sống động, chi tiết về thời gian, không gian, nhân vật và sự kiện”.",
+    items: [
+      { label: "a)", text: "Đại cáo bình Ngô là bài cáo được viết bằng chữ Hán vào thế kỉ XVI.", ans: false },
+      { label: "b)", text: "Đại cáo bình Ngô là tài liệu có giá trị lớn về lịch sử, văn học và tư tưởng.", ans: true },
+      { label: "c)", text: "Cuộc khởi nghĩa Lam Sơn chỉ có thể được khôi phục qua Đại cáo bình Ngô.", ans: false },
+      { label: "d)", text: "Đại cáo bình Ngô là đối tượng nghiên cứu của một số ngành khoa học.", ans: true }
+    ]
+  }
+];
+
+let totalItems = mcqQuestions.length + tfQuestions.reduce((sum, q) => sum + q.items.length, 0);
+let answeredCount = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let studentName = "";
+let studentClass = "";
+
+const loginScreen = document.getElementById("login-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const startBtn = document.getElementById("start-btn");
+const nameInput = document.getElementById("student-name");
+const classInput = document.getElementById("student-class");
+const loginError = document.getElementById("login-error");
+const displayStudent = document.getElementById("display-student");
+const progressBadge = document.getElementById("progress-badge");
+const correctBadge = document.getElementById("correct-badge");
+const wrongBadge = document.getElementById("wrong-badge");
+const mcqContainer = document.getElementById("mcq-container");
+const tfContainer = document.getElementById("tf-container");
+const summaryBtn = document.getElementById("summary-btn");
+const resetBtn = document.getElementById("reset-btn");
+const summaryBox = document.getElementById("summary-box");
+
+function updateStats() {
+  progressBadge.textContent = `Đã làm: ${answeredCount}/${totalItems} ý`;
+  correctBadge.textContent = `Đúng: ${correctCount}`;
+  wrongBadge.textContent = `Sai: ${wrongCount}`;
+}
+
+function renderQuiz() {
+  mcqContainer.innerHTML = "";
+  tfContainer.innerHTML = "";
+  answeredCount = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  summaryBox.style.display = "none";
+  updateStats();
+
+  // Render Phần I: Trắc nghiệm 4 đáp án
+  mcqQuestions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const qText = document.createElement("div");
+    qText.className = "question-text";
+    qText.textContent = `Câu ${idx + 1}. ${item.q}`;
+    card.appendChild(qText);
+
+    if (item.quote) {
+      const qBox = document.createElement("div");
+      qBox.className = "quote-box";
+      qBox.textContent = item.quote;
+      card.appendChild(qBox);
+    }
+
+    const optList = document.createElement("div");
+    optList.className = "options-list";
+
+    const fb = document.createElement("div");
+    fb.className = "feedback";
+
+    item.options.forEach((optText, oIdx) => {
+      const btn = document.createElement("button");
+      btn.className = "option-btn";
+      btn.textContent = optText;
+      btn.addEventListener("click", () => {
+        if (btn.disabled) return;
+        const allBtns = optList.querySelectorAll(".option-btn");
+        allBtns.forEach(b => b.disabled = true);
+
+        answeredCount++;
+        // Luôn hiện đáp án đúng màu xanh
+        allBtns[item.answer].classList.add("correct");
+
+        if (oIdx === item.answer) {
+          correctCount++;
+          fb.textContent = "Chính xác!";
+          fb.className = "feedback show ok";
+        } else {
+          wrongCount++;
+          btn.classList.add("wrong"); // Đáp án chọn sai màu cam
+          const correctLetter = ["A", "B", "C", "D"][item.answer];
+          fb.textContent = `Chưa chính xác! Đáp án đúng là ${correctLetter}.`;
+          fb.className = "feedback show err";
+        }
+        updateStats();
+      });
+      optList.appendChild(btn);
+    });
+
+    card.appendChild(optList);
+    card.appendChild(fb);
+    mcqContainer.appendChild(card);
+  });
+
+  // Render Phần II: Trắc nghiệm Đúng / Sai
+  tfQuestions.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "question-card";
+
+    const qText = document.createElement("div");
+    qText.className = "question-text";
+    qText.textContent = `Câu ${idx + 1}. ${item.q}`;
+    card.appendChild(qText);
+
+    if (item.quote) {
+      const qBox = document.createElement("div");
+      qBox.className = "quote-box";
+      qBox.textContent = item.quote;
+      card.appendChild(qBox);
+    }
+
+    item.items.forEach((sub) => {
+      const row = document.createElement("div");
+      row.className = "tf-item";
+
+      const txt = document.createElement("div");
+      txt.className = "tf-text";
+      txt.innerHTML = `<strong>${sub.label}</strong> ${sub.text}`;
+      row.appendChild(txt);
+
+      const actions = document.createElement("div");
+      actions.className = "tf-actions";
+
+      const btnTrue = document.createElement("button");
+      btnTrue.className = "tf-btn";
+      btnTrue.textContent = "Đúng";
+
+      const btnFalse = document.createElement("button");
+      btnFalse.className = "tf-btn";
+      btnFalse.textContent = "Sai";
+
+      const note = document.createElement("div");
+      note.className = "tf-note";
+
+      function handleSelect(choice) {
+        if (btnTrue.disabled || btnFalse.disabled) return;
+        btnTrue.disabled = true;
+        btnFalse.disabled = true;
+        answeredCount++;
+
+        const isCorrect = (choice === sub.ans);
+        const correctText = sub.ans ? "Đúng" : "Sai";
+
+        if (isCorrect) {
+          correctCount++;
+          row.classList.add("correct-row");
+          if (choice) btnTrue.classList.add("selected-correct");
+          else btnFalse.classList.add("selected-correct");
+          note.textContent = `Chính xác! (Đáp án: ${correctText})`;
+          note.style.color = "#15803d";
+        } else {
+          wrongCount++;
+          row.classList.add("wrong-row");
+          if (choice) {
+            btnTrue.classList.add("selected-wrong");
+            btnFalse.classList.add("reveal-correct");
+          } else {
+            btnFalse.classList.add("selected-wrong");
+            btnTrue.classList.add("reveal-correct");
+          }
+          note.textContent = `Chưa chính xác! Đáp án đúng là: ${correctText}`;
+          note.style.color = "#c2410c";
+        }
+        note.classList.add("show");
+        updateStats();
+      }
+
+      btnTrue.addEventListener("click", () => handleSelect(true));
+      btnFalse.addEventListener("click", () => handleSelect(false));
+
+      actions.appendChild(btnTrue);
+      actions.appendChild(btnFalse);
+      row.appendChild(actions);
+      row.appendChild(note);
+      card.appendChild(row);
+    });
+
+    tfContainer.appendChild(card);
+  });
+}
+
+startBtn.addEventListener("click", () => {
+  const val = nameInput.value.trim();
+  if (!val) {
+    loginError.style.display = "block";
+    nameInput.focus();
+    return;
+  }
+  loginError.style.display = "none";
+  studentName = val;
+  studentClass = classInput.value.trim();
+  displayStudent.textContent = studentClass
+    ? `Học sinh: ${studentName} (Lớp ${studentClass})`
+    : `Học sinh: ${studentName}`;
+  loginScreen.style.display = "none";
+  quizScreen.style.display = "block";
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+nameInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") startBtn.click();
+});
+
+summaryBtn.addEventListener("click", () => {
+  const percent = totalItems > 0 ? ((correctCount / totalItems) * 100).toFixed(1) : 0;
+  summaryBox.innerHTML = `
+    <h3>KẾT QUẢ LÀM BÀI</h3>
+    <p><strong>Học sinh:</strong> ${studentName}${studentClass ? " - Lớp " + studentClass : ""}</p>
+    <p><strong>Số ý đã làm:</strong> ${answeredCount} / ${totalItems}</p>
+    <p style="color:#15803d;"><strong>Số ý trả lời đúng:</strong> ${correctCount}</p>
+    <p style="color:#c2410c;"><strong>Số ý trả lời sai:</strong> ${wrongCount}</p>
+    <p><strong>Tỉ lệ chính xác:</strong> ${percent}%</p>
+  `;
+  summaryBox.style.display = "block";
+  summaryBox.scrollIntoView({ behavior: "smooth" });
+});
+
+resetBtn.addEventListener("click", () => {
+  if (confirm("Em có chắc chắn muốn làm lại từ đầu không?")) {
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+});
+</script>
+</body>
+</html>
